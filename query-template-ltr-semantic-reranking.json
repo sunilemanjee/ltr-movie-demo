@@ -1,0 +1,40 @@
+{
+  "retriever": {
+    "text_similarity_reranker": {
+      "retriever": {
+        "rescorer": {
+          "rescore": {
+            "window_size": 100,
+            "learning_to_rank": {
+              "model_id": "ltr-model-xgboost",
+              "params": {
+                "query": $query
+              }
+            }
+          },
+          "retriever": {
+            "standard": {
+              "query": {
+                "multi_match": {
+                  "query": $query,
+                  "fields": [
+                    "title",
+                    "overview",
+                    "actors",
+                    "director",
+                    "tags",
+                    "characters"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "field": "title",
+      "inference_id": ".rerank-v1-elasticsearch",
+      "inference_text": $query,
+      "rank_window_size": 20
+    }
+  }
+}

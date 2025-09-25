@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search - Learn to Rank Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="row bg-primary text-white py-4 mb-4">
+            <div class="col-12 text-center">
+                <h1><i class="fas fa-film me-2"></i>Movie Search Demo</h1>
+                <p class="lead">Compare Regular Search vs Learn to Rank</p>
+            </div>
+        </div>
+
+        <!-- Search Form -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="searchForm">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="form-group mb-3">
+                                        <label for="searchQuery" class="form-label">Search Query</label>
+                                        <input type="text" class="form-control form-control-lg" id="searchQuery" 
+                                               placeholder="Enter your movie search query..." required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group mb-3">
+                                        <label class="form-label">Search Type</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="searchType" 
+                                                   id="regularSearch" value="regular" checked>
+                                            <label class="form-check-label" for="regularSearch">
+                                                <i class="fas fa-search me-1"></i>Regular Search
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="searchType" 
+                                                   id="ltrSearch" value="ltr">
+                                            <label class="form-check-label" for="ltrSearch">
+                                                <i class="fas fa-brain me-1"></i>Learn to Rank
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="searchType" 
+                                                   id="ltrSemanticSearch" value="ltr_semantic">
+                                            <label class="form-check-label" for="ltrSemanticSearch">
+                                                <i class="fas fa-robot me-1"></i>LTR & Semantic ReRanking
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-search me-2"></i>Search Movies
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="text-center" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Searching movies...</p>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsContainer" style="display: none;">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-list me-2"></i>Search Results
+                                <span id="searchTypeBadge" class="badge ms-2"></span>
+                            </h5>
+                            <span id="totalHits" class="text-muted"></span>
+                        </div>
+                        <div class="card-body">
+                            <div id="resultsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="errorAlert" class="alert alert-danger" style="display: none;" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorMessage"></span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

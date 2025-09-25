@@ -1,0 +1,77 @@
+{
+    "mappings": {
+      "properties": {
+        "actors": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          }
+        },
+        "budget": {
+          "type": "integer"
+        },
+        "characters": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          }
+        },
+        "director": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          }
+        },
+        "genres": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          },
+          "analyzer": "english"
+        },
+        "id": {
+          "type": "keyword"
+        },
+        "overview": {
+          "type": "text",
+          "analyzer": "english"
+        },
+        "popularity": {
+          "type": "float"
+        },
+        "rating": {
+          "type": "float"
+        },
+        "tags": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          },
+          "analyzer": "english"
+        },
+        "title": {
+          "type": "text",
+          "analyzer": "english"
+        },
+        "url": {
+          "type": "keyword"
+        },
+        "votes": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        }
+      }
+    }
+  }

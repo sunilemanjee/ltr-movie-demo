@@ -1,0 +1,32 @@
+{
+  "retriever": {
+    "rescorer": {
+      "rescore": {
+        "window_size": 50,
+        "learning_to_rank": {
+          "model_id": "ltr-model-xgboost",
+          "params": {
+            "query": $query
+          }
+        }
+      },
+      "retriever": {
+        "standard": {
+          "query": {
+            "multi_match": {
+              "query": $query,
+              "fields": [
+                "title",
+                "overview",
+                "actors",
+                "director",
+                "tags",
+                "characters"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
